@@ -1,3 +1,3 @@
 Services on macOS
 ---
-- [DNS](dns.md) // knot DNS
+- [DNS](dns) // knot DNS

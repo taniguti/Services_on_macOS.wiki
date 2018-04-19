@@ -1,1 +1,3 @@
-Welcome to the Services_on_macOS wiki!
+Services on macOS
+---
+- [DNS](dns.md) // knot DNS

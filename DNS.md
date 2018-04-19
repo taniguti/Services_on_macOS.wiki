@@ -1,5 +1,3 @@
-DNS
-===
 macOS ServerのDNSサービス(bind)をknot DNSで置き換える話。
 
 Homebrew

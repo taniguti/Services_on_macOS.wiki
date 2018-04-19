@@ -1,3 +1,3 @@
-Services on macOS
+Contents of table
 ---
 - [DNS](dns) // knot DNS

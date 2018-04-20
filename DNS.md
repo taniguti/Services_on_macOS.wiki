@@ -12,10 +12,6 @@ knotのインストール
 Knot DNS
 コンテンツサーバの設定。
 
-ログファイルの場所を `/var/log/knot` の下に。
-
-｀sudo mkdir -m 755 /var/log/knot`
-
 master側のconf:
 ```
 server:
@@ -23,7 +19,7 @@ server:
   listen: [ "0.0.0.0@15353", "::@15353" ]
 
 log:
-  - target: "/var/log/knot/content.log"
+  - target: "stderr"
     any: "info"
 
 control:
@@ -53,11 +49,6 @@ zone:
     acl: slave_acl
 ```
 
-master側のknot DNSをスタートさせる。
-`sudo brew services start knot`
-
-
-
 Slave側：
 ```
 server:
@@ -65,7 +56,7 @@ server:
   listen: [ "0.0.0.0@15353", "::@15353" ]
 
 log:
-  - target: "/var/log/knot/content.log"
+  - target: "stderr"
     any: "info"
 
 control:
@@ -91,4 +82,42 @@ zone:
   - domain: 128.0.10.in-addr.arpa
     master: master
     acl: notify_from_master
+```
+
+それぞれのサーバでknot DNSをスタートさせる。
+`sudo brew services start knot`
+plistファイルが `/Library/LaunchDaemons`の下にコピーされ、ロードされる。
+
+zoneデータを書き込む。数が多いので以下のようなスクリプトファイルを用意して、`sudo`付きで実行する。
+```
+knotc zone-begin pretendco.net
+knotc zone-set   pretendco.net @  7200 SOA xmini.pretendco.net. hostmaster.pretendco.net. 2018042001 86400 3600 604800 345600
+knotc zone-set   pretendco.net @  10800  NS     xmini.pretendco.net.
+knotc zone-set   pretendco.net @  10800  NS     brahma.pretendco.net.
+knotc zone-set   pretendco.net @  10800  MX     10 xmini.pretendco.net.
+knotc zone-set   pretendco.net gw.pretendco.net.                      10800  A  10.0.128.1
+knotc zone-set   pretendco.net vrouter01.pretendco.net.       10800 A   10.0.128.221
+knotc zone-set   pretendco.net vrouter02.pretendco.net.       10800 A   10.0.128.223
+knotc zone-set   pretendco.net vrouter03.pretendco.net.       10800 A   10.0.128.248
+(中略)
+knotc zone-set   pretendco.net ntp.pretendco.net.    10800 CNAME       ntp.jst.mfeed.ad.jp.
+knotc zone-commit pretendco.net
+```
+```
+knotc zone-begin 128.0.10.in-addr.arpa
+knotc zone-set 128.0.10.in-addr.arpa @ 7200 SOA xmini.pretendco.net. hostmaster.pretendco.net. 2018042001 86400 3600 604800 345600
+knotc zone-set 128.0.10.in-addr.arpa @ 10800 IN NS      xmini.pretendco.net.
+knotc zone-set 128.0.10.in-addr.arpa @ 10800 IN NS      brahma.pretendco.net.
+knotc zone-set  128.0.10.in-addr.arpa 220.128.0.10.in-addr.arpa.              10800 PTR vmnet3-winvpn01.pretendco.net.
+knotc zone-set  128.0.10.in-addr.arpa 221.128.0.10.in-addr.arpa.              10800 PTR vrouter01.pretendco.net.
+(中略）
+knotc zone-commit 128.0.10.in-addr.arpa
+```
+
+期待通り、zoneデータが入っていることを確認する。
+`sudo knotc zone-read --`
+応答が得られることも、確認する。
+```
+kdig @10.0.128.251:15353 vrouter03.pretendco.net
+kdig @10.0.128.251:15353 -x 10.0.128.221
 ```

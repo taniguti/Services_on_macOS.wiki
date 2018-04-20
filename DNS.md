@@ -85,10 +85,12 @@ zone:
 ```
 
 それぞれのサーバでknot DNSをスタートさせる。
-`sudo brew services start knot`
+```
+sudo brew services start knot
+```
 plistファイルが `/Library/LaunchDaemons`の下にコピーされ、ロードされる。
 
-zoneデータを書き込む。数が多いので以下のようなスクリプトファイルを用意して、`sudo`付きで実行する。
+masterサーバ側でzoneデータを書き込む。数が多いので以下のようなスクリプトファイルを用意して、`sudo`付きで実行する。
 ```
 knotc zone-begin pretendco.net
 knotc zone-set   pretendco.net @  7200 SOA xmini.pretendco.net. hostmaster.pretendco.net. 2018042001 86400 3600 604800 345600
@@ -114,10 +116,14 @@ knotc zone-set  128.0.10.in-addr.arpa 221.128.0.10.in-addr.arpa.              10
 knotc zone-commit 128.0.10.in-addr.arpa
 ```
 
-期待通り、zoneデータが入っていることを確認する。
-`sudo knotc zone-read --`
-応答が得られることも、確認する。
+期待通りzoneデータが入っていることを確認する。
+```
+sudo knotc zone-read --
+```
+masterとslaveの双方で応答が得られることを確認する。
 ```
 kdig @10.0.128.251:15353 vrouter03.pretendco.net
 kdig @10.0.128.251:15353 -x 10.0.128.221
+kdig @10.0.128.252:15353 vrouter03.pretendco.net
+kdig @10.0.128.252:15353 -x 10.0.128.221
 ```

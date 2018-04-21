@@ -1,3 +1,3 @@
 Contents of table
 ---
-- [DNS](dns) // knot DNS
+- [DNS](dns) // [Knot DNS](https://www.knot-dns.cz)

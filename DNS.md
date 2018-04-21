@@ -1,4 +1,4 @@
-macOS ServerのDNSサービス(bind)をknot DNSで置き換える話。
+macOS ServerのDNSサービス(bind)をKnot DNSで置き換える話。
 
 # Homebrew
 コマンド一撃でセットアップしてくれるので説明省略。
@@ -6,7 +6,7 @@ macOS ServerのDNSサービス(bind)をknot DNSで置き換える話。
 # Knot DNSのインストール
 コンテンツサーバである[knot](https://www.knot-dns.cz)とキャッシュサーバの [knot-resolver](https://www.knot-resolver.cz)をインストールする。
 
-`$ brew install knot knot-resolver`
+`brew install knot knot-resolver`
 
 # Knot DNS
 コンテンツサーバの設定。`/usr/local/etc/knot.conf`

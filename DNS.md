@@ -11,7 +11,7 @@ macOS ServerのDNSサービス(bind)をknot DNSで置き換える話。
 # Knot DNS
 コンテンツサーバの設定。`/usr/local/etc/knot.conf`
 
-**server:**
+**Master側：**
 ```
   rundir: "/usr/local/var/knot"
   listen: [ "0.0.0.0@15353", "::@15353" ]

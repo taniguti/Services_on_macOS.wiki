@@ -13,6 +13,7 @@ macOS ServerのDNSサービス(bind)をknot DNSで置き換える話。
 
 **Master側：**
 ```
+server:
   rundir: "/usr/local/var/knot"
   listen: [ "0.0.0.0@15353", "::@15353" ]
 

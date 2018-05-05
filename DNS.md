@@ -107,7 +107,7 @@ knotc zone-set   pretendco.net vrouter01.pretendco.net.       10800 A   10.0.128
 knotc zone-set   pretendco.net vrouter02.pretendco.net.       10800 A   10.0.128.223
 knotc zone-set   pretendco.net vrouter03.pretendco.net.       10800 A   10.0.128.248
 (中略)
-knotc zone-set   pretendco.net ntp.pretendco.net.    10800 CNAME       ntp.jst.mfeed.ad.jp.
+knotc zone-set   pretendco.net ntp.pretendco.net.    10800 CNAME       ntp.nict.jp.
 knotc zone-commit pretendco.net
 ```
 **逆引き**

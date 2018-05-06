@@ -49,7 +49,7 @@ Usage::
 
 # macOS ServerのVPNサービスを移行する
 
-[macOS server Service Migration Guide](https://developer.apple.com/support/macos-server/macOS-Server-Service-Migration-Guide.pdf) のVPNのセクションの内容を実行します。このドキュメントに書かれている内容を実行します。すでに手動で移行されている場合は実行できません。
+[macOS server Service Migration Guide](https://developer.apple.com/support/macos-server/macOS-Server-Service-Migration-Guide.pdf) のVPNのセクションの内容を実行します。すでに手動で移行されている場合は実行しません。
 
 ```
 $ sudo vpndc migrate
@@ -61,7 +61,7 @@ $
 ```
 
 # macOS でVPNサービスを設定する。
-一度もVPNサービスを構成していない macOS Serverや、通常のmacOSを使って VPNサービスを構築する場合は、以下のコマンドで設定できます。
+一度もVPNサービスを構成していない macOS Server や、通常のmacOSを使って VPNサービスを構築する場合は、 `init` サブコマンドでVPNサービスを設定できます。
 
 ```
 $ sudo vpndc init
@@ -134,7 +134,7 @@ $ sudo vpndc reload
 ```
 
 # VPNサービスの状態を確認
-`status`で簡易に実行中であるか否かを返します。 `fullstatus` はプロセスの状態情報を全て表示させます。
+`status`で簡易に実行中であるか否かを返します。 `fullstatus` はプロセスの状態情報を全て表示します。
 ```
 $ sudo vpndc status
 running

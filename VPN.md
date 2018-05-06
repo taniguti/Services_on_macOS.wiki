@@ -12,7 +12,7 @@ macOS serverのVPNサービスをServer.appに依存しないように設定を�
 ```
 cd /usr/local/share
 git clone https://github.com/taniguti/Services_on_macOS.git
-sudo ln -s /usr/local/share/Services_on_macOS/vpn/vpndc /usr/local/sbin
+sudo ln -s /usr/local/share/Services_on_macOS/vpn/vpndc /usr/local/sbin/
 ```
 
 # vpndc の機能

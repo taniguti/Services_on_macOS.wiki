@@ -90,7 +90,7 @@ $
 ![パスワードの保存方法の変更](images/password_store_type_ja.png)
 
 # VPNサーバの設定値を確認する
-事前共有化鍵以外は `show-config` サブコマンドを使って確認できます。
+事前共有鍵以外は `show-config` サブコマンドを使って確認できます。
 ```
 $ sudo vpndc show-config
 

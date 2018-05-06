@@ -11,7 +11,7 @@ macOS serverのVPNサービスをServer.appに依存しないように設定を�
 `vpndc` コマンドで設定の変更、サービスの開始や停止を行います。
 ```
 cd /usr/local/share
-git clone https://github.com/taniguti/Services_on_macOS.git
+sudo git clone https://github.com/taniguti/Services_on_macOS.git
 sudo ln -s /usr/local/share/Services_on_macOS/vpn/vpndc /usr/local/sbin/
 ```
 

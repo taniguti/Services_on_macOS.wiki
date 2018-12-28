@@ -98,26 +98,26 @@ masterサーバ側でzoneデータを書き込む。数が多いので以下の�
 **正引き**
 ```
 knotc zone-begin pretendco.net
-knotc zone-set   pretendco.net @  7200 SOA xmini.pretendco.net. hostmaster.pretendco.net. 2018042001 86400 3600 604800 345600
-knotc zone-set   pretendco.net @  10800  NS     xmini.pretendco.net.
-knotc zone-set   pretendco.net @  10800  NS     brahma.pretendco.net.
-knotc zone-set   pretendco.net @  10800  MX     10 xmini.pretendco.net.
-knotc zone-set   pretendco.net gw.pretendco.net.                      10800  A  10.0.128.1
-knotc zone-set   pretendco.net vrouter01.pretendco.net.       10800 A   10.0.128.221
-knotc zone-set   pretendco.net vrouter02.pretendco.net.       10800 A   10.0.128.223
-knotc zone-set   pretendco.net vrouter03.pretendco.net.       10800 A   10.0.128.248
+knotc zone-set   pretendco.net @  3600 SOA xmini.pretendco.net. hostmaster.pretendco.net. 2018042001 86400 3600 604800 345600
+knotc zone-set   pretendco.net @  600  NS     xmini.pretendco.net.
+knotc zone-set   pretendco.net @  600  NS     brahma.pretendco.net.
+knotc zone-set   pretendco.net @  600  MX     10 xmini.pretendco.net.
+knotc zone-set   pretendco.net gw.pretendco.net.                      600  A  10.0.128.1
+knotc zone-set   pretendco.net vrouter01.pretendco.net.       600 A   10.0.128.221
+knotc zone-set   pretendco.net vrouter02.pretendco.net.       600 A   10.0.128.223
+knotc zone-set   pretendco.net vrouter03.pretendco.net.       600 A   10.0.128.248
 (中略)
-knotc zone-set   pretendco.net ntp.pretendco.net.    10800 CNAME       ntp.nict.jp.
+knotc zone-set   pretendco.net ntp.pretendco.net.    600 CNAME       ntp.nict.jp.
 knotc zone-commit pretendco.net
 ```
 **逆引き**
 ```
 knotc zone-begin 128.0.10.in-addr.arpa
-knotc zone-set 128.0.10.in-addr.arpa @ 7200 SOA xmini.pretendco.net. hostmaster.pretendco.net. 2018042001 86400 3600 604800 345600
-knotc zone-set 128.0.10.in-addr.arpa @ 10800 IN NS      xmini.pretendco.net.
-knotc zone-set 128.0.10.in-addr.arpa @ 10800 IN NS      brahma.pretendco.net.
-knotc zone-set  128.0.10.in-addr.arpa 220.128.0.10.in-addr.arpa.              10800 PTR vmnet3-winvpn01.pretendco.net.
-knotc zone-set  128.0.10.in-addr.arpa 221.128.0.10.in-addr.arpa.              10800 PTR vrouter01.pretendco.net.
+knotc zone-set 128.0.10.in-addr.arpa @ 3600 SOA xmini.pretendco.net. hostmaster.pretendco.net. 2018042001 86400 3600 604800 345600
+knotc zone-set 128.0.10.in-addr.arpa @ 600 IN NS      xmini.pretendco.net.
+knotc zone-set 128.0.10.in-addr.arpa @ 600 IN NS      brahma.pretendco.net.
+knotc zone-set  128.0.10.in-addr.arpa 220.128.0.10.in-addr.arpa.              600 PTR vmnet3-winvpn01.pretendco.net.
+knotc zone-set  128.0.10.in-addr.arpa 221.128.0.10.in-addr.arpa.              600 PTR vrouter01.pretendco.net.
 (中略）
 knotc zone-commit 128.0.10.in-addr.arpa
 ```

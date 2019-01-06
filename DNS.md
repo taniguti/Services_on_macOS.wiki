@@ -98,7 +98,7 @@ masterサーバ側でzoneデータを書き込む。数が多いので以下の�
 **正引き**
 ```
 knotc zone-begin pretendco.net
-knotc zone-set   pretendco.net @  3600 SOA xmini.pretendco.net. hostmaster.pretendco.net. 2018042001 86400 3600 604800 345600
+knotc zone-set   pretendco.net @  3600 SOA xmini.pretendco.net. hostmaster.pretendco.net. 2018042001 1800 600 604800 60
 knotc zone-set   pretendco.net @  600  NS     xmini.pretendco.net.
 knotc zone-set   pretendco.net @  600  NS     brahma.pretendco.net.
 knotc zone-set   pretendco.net @  600  MX     10 xmini.pretendco.net.
@@ -113,7 +113,7 @@ knotc zone-commit pretendco.net
 **逆引き**
 ```
 knotc zone-begin 128.0.10.in-addr.arpa
-knotc zone-set 128.0.10.in-addr.arpa @ 3600 SOA xmini.pretendco.net. hostmaster.pretendco.net. 2018042001 86400 3600 604800 345600
+knotc zone-set 128.0.10.in-addr.arpa @ 3600 SOA xmini.pretendco.net. hostmaster.pretendco.net. 2018042001 1800 600 604800 60
 knotc zone-set 128.0.10.in-addr.arpa @ 600 IN NS      xmini.pretendco.net.
 knotc zone-set 128.0.10.in-addr.arpa @ 600 IN NS      brahma.pretendco.net.
 knotc zone-set  128.0.10.in-addr.arpa 220.128.0.10.in-addr.arpa.              600 PTR vmnet3-winvpn01.pretendco.net.
